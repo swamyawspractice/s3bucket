@@ -1,0 +1,21 @@
+name: s3bucket
+on: workflow_dispatch
+jobs:
+  s3bucket:
+   runs-on: ubuntu-latest
+   steps:
+     - name: s3bucket
+       uses: actions/checkout@v4
+     - name: awsCredentials
+       uses: aws-actions/configure-aws-credentials@v4
+       with:
+         aws-access-key-id: ${{ secrets.aws-access-key-id }}
+         aws-secret-access-key: ${{ secrets.aws-secret-access-key }}
+         aws-region: us-east-1
+     - name: upload index.html in s3
+       run: |
+         aws s3 cp ./index.html s3://swasin90009/index.html
+     - name: upload
+       run: |
+         aws s3 ls s3://swasin90009/
+      
